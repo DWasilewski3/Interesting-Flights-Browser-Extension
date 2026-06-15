@@ -1,0 +1,42 @@
+{
+  "callsigns": {
+    "AF1": { "name": "Air Force One", "score": 200 },
+    "AFO": { "name": "Air Force One", "score": 200 },
+    "SAM": { "name": "Special Air Mission", "score": 100 },
+    "EXEC1F": { "name": "Air Force One (helicopter)", "score": 150 },
+    "NAVY1": { "name": "Navy One", "score": 150 },
+    "MARINE1": { "name": "Marine One", "score": 150 },
+    "Venus": { "name": "VP Aircraft (Air Force Two)", "score": 120 },
+    "AF2": { "name": "Air Force Two", "score": 120 },
+    "NIGHTWATCH": { "name": "E-4B Nightwatch (Doomsday Plane)", "score": 200 },
+    "GORDO": { "name": "NASA WB-57", "score": 75 },
+    "NASA": { "name": "NASA Flight", "score": 75 }
+  },
+  "callsignPrefixes": [
+    { "prefix": "SAM", "name": "Special Air Mission", "score": 100 },
+    { "prefix": "NASA", "name": "NASA", "score": 75 },
+    { "prefix": "EXEC", "name": "Executive Flight", "score": 60 },
+    { "prefix": "GAM", "name": "Government Air Mission", "score": 60 },
+    { "prefix": "RCH", "name": "Air Mobility Command", "score": 30 }
+  ],
+  "operators": [
+    { "name": "NASA", "score": 75 },
+    { "name": "National Aeronautics and Space Administration", "score": 75 },
+    { "name": "Federal Aviation Administration", "score": 40 },
+    { "name": "FAA", "score": 40 },
+    { "name": "US Customs and Border Protection", "score": 50 },
+    { "name": "CBP Air", "score": 50 },
+    { "name": "Department of Homeland Security", "score": 50 },
+    { "name": "US Marshals Service", "score": 50 },
+    { "name": "US Forest Service", "score": 30 },
+    { "name": "Coast Guard", "score": 35 }
+  ],
+  "aircraftTypes": {
+    "VC25": { "name": "Air Force One (VC-25)", "score": 200 },
+    "VC25B": { "name": "Air Force One (VC-25B)", "score": 200 },
+    "E4B": { "name": "Doomsday Plane (E-4B)", "score": 150 },
+    "C32": { "name": "Air Force Two (C-32)", "score": 80 },
+    "C40": { "name": "VIP Transport (C-40)", "score": 50 }
+  },
+  "score": 75
+}

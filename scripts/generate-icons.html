@@ -1,0 +1,52 @@
+<!--
+  Open this file in a browser and right-click each canvas to save as PNG.
+  Or use a build script with canvas/sharp to generate programmatically.
+  
+  For now, the extension will work with placeholder icons.
+  Replace icons/icon16.png, icon48.png, icon128.png with proper PNGs.
+-->
+<!DOCTYPE html>
+<html>
+<body>
+<h2>Icon Generator - Right-click canvases to "Save image as..."</h2>
+
+<h3>16x16</h3>
+<canvas id="c16" width="16" height="16"></canvas>
+
+<h3>48x48</h3>
+<canvas id="c48" width="48" height="48"></canvas>
+
+<h3>128x128</h3>
+<canvas id="c128" width="128" height="128"></canvas>
+
+<script>
+function drawIcon(canvas) {
+  const ctx = canvas.getContext('2d');
+  const s = canvas.width;
+  
+  // Background
+  ctx.fillStyle = '#0d1117';
+  ctx.beginPath();
+  ctx.roundRect(0, 0, s, s, s * 0.15);
+  ctx.fill();
+  
+  // Aircraft arrow
+  ctx.fillStyle = '#3fb950';
+  ctx.beginPath();
+  const cx = s / 2;
+  const cy = s / 2;
+  const size = s * 0.35;
+  ctx.moveTo(cx, cy - size);
+  ctx.lineTo(cx + size * 0.7, cy + size);
+  ctx.lineTo(cx, cy + size * 0.5);
+  ctx.lineTo(cx - size * 0.7, cy + size);
+  ctx.closePath();
+  ctx.fill();
+}
+
+drawIcon(document.getElementById('c16'));
+drawIcon(document.getElementById('c48'));
+drawIcon(document.getElementById('c128'));
+</script>
+</body>
+</html>

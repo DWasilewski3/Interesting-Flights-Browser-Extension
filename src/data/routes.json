@@ -1,0 +1,37 @@
+{
+  "rareOrigins": [
+    "BIKF", "BGBW", "BGSF",
+    "NZSP", "SAWH", "SCRM",
+    "VNLK", "OPPS", "OAKB",
+    "OIIE", "LLBG",
+    "UHMM", "UHMA",
+    "YPDN", "YBCS",
+    "FMCH", "FMMI",
+    "HECA", "HAAB",
+    "GOBD", "GABS"
+  ],
+  "rareDestinations": [
+    "BIKF", "BGBW", "BGSF",
+    "NZSP", "SAWH", "SCRM",
+    "VNLK", "OPPS", "OAKB",
+    "UHMM", "UHMA"
+  ],
+  "rareRoutes": [
+    { "origin": "NZSP", "destination": "NZCH", "score": 50, "reason": "Antarctica route" },
+    { "origin": "NZCH", "destination": "NZSP", "score": 50, "reason": "Antarctica route" },
+    { "origin": "BGBW", "destination": "BIKF", "score": 40, "reason": "Greenland route" },
+    { "origin": "BIKF", "destination": "BGBW", "score": 40, "reason": "Greenland route" },
+    { "origin": "UHMA", "destination": "UHMA", "score": 45, "reason": "Remote Siberia" },
+    { "origin": "VNLK", "destination": "VNKT", "score": 35, "reason": "Lukla (world's most dangerous airport)" },
+    { "origin": "VNKT", "destination": "VNLK", "score": 35, "reason": "Lukla (world's most dangerous airport)" },
+    { "origin": "VQPR", "destination": "VQPR", "score": 35, "reason": "Paro (extreme approach)" }
+  ],
+  "rareRegionPairs": [
+    { "region1": "SA", "region2": "AS", "score": 30, "reason": "South America to Asia (rare pairing)" },
+    { "region1": "AF", "region2": "OC", "score": 35, "reason": "Africa to Oceania (rare pairing)" },
+    { "region1": "SA", "region2": "AF", "score": 25, "reason": "South America to Africa" }
+  ],
+  "rareOriginScore": 25,
+  "rareDestinationScore": 25,
+  "unknownRouteBonus": 5
+}
