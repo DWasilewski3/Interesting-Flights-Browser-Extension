@@ -2,13 +2,15 @@
 
 A Chrome/Edge Manifest V3 browser extension that discovers the most interesting aircraft currently flying worldwide.
 
-Click the extension icon to open a feed of unusual, rare, military, emergency, historical, or otherwise noteworthy aircraft — no Flightradar24 tab required.
+Click the extension icon to open a ranked feed of unusual, rare, military, emergency, historical, or otherwise noteworthy aircraft.
+
+**Setup:** See [setup.md](setup.md) for build steps, enabling Developer mode, and loading the `dist/` folder in Chrome or Edge.
 
 ## What It Does
 
 Instead of searching for flights, you browse a continuously updating feed of scored aircraft. Think "Reddit for live aviation."
 
-The extension fetches live flight data directly from Flightradar24's public data feed, scores every aircraft across 9 categories, and presents the most interesting ones in a ranked list with explanations.
+The extension reads live flight data through an open Flightradar24 tab, scores aircraft across 9 categories, and presents the most interesting ones in a ranked list with explanations.
 
 ### Scoring Categories
 
@@ -24,9 +26,7 @@ The extension fetches live flight data directly from Flightradar24's public data
 | Altitude | Unusual altitude for aircraft class | 5–20 |
 | Speed | Exceptionally fast or supersonic | 8–20 |
 
-## Installation
-
-### Development
+## Development
 
 ```bash
 npm install
@@ -35,44 +35,38 @@ npm run build    # Production build → dist/
 npm test         # Run all tests
 ```
 
-### Load in Chrome/Edge
-
-1. Run `npm run build`
-2. Open `chrome://extensions` (or `edge://extensions`)
-3. Enable **Developer mode**
-4. Click **Load unpacked**
-5. Select the `dist/` folder
-6. Click the extension icon on any page to open
-
 ## Usage
 
-1. Click the extension icon in your toolbar
-2. Browse the ranked list of interesting flights
-3. Select a region (Worldwide, North America, Europe, etc.)
-4. Use category tabs to filter (Military, Emergency, Rare, etc.)
-5. Click any flight to see full details and reasons
-6. Click "View on Flightradar24" to open in FR24
-7. Adjust scoring and display via Settings
+1. Open [Flightradar24](https://www.flightradar24.com) in a tab.
+2. Click the extension icon in your toolbar.
+3. Browse the ranked list of interesting flights.
+4. Select a region (Worldwide, North America, Europe, etc.).
+5. Use category tabs to filter (Military, Emergency, Rare, etc.).
+6. Click any flight to see full details and reasons.
+7. Click "View on Flightradar24" to open that aircraft on FR24.
+8. Adjust scoring and display via Settings.
 
 ## Architecture
 
 ```
 src/
 ├── background/       Service worker
+├── content/          FR24 content script (same-origin data fetch)
 ├── popup/            Main application UI
 │   ├── App.tsx       Root component
 │   ├── store.ts      Zustand state management
 │   └── components/   Header, FlightList, FlightCard, FlightDetail, Settings
 ├── scoring/          Modular scoring engine (9 categories)
-├── services/         FR24 API data fetcher
+├── services/         Popup ↔ content script messaging
 ├── data/             Local JSON databases (aircraft, military, VIP, routes)
 └── shared/           Types, constants
 ```
 
 ### Key Design Decisions
 
-- **Popup-based UI** — self-contained, works on any page, no content script injection
-- **Direct API fetch** — fetches from FR24's public data feed, no tab required
+- **Popup-based UI** — self-contained panel opened from the toolbar
+- **FR24 tab bridge** — content script fetches FR24 data without CORS issues
+- **On-demand injection** — programmatic injection if the FR24 tab was open before the extension loaded
 - **Modular scoring** — each category is independent, returns `{ points, reason }`
 - **Local-only** — no backend, no API keys, no accounts
 - **Region selection** — scan specific areas or the entire world
